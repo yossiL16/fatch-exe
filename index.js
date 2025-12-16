@@ -154,12 +154,16 @@
 // 10
 
 async function get5Joke() {
-    const [joke1,joke2,joke3,joke4,joke5,] = await Promise.all([
+    const [joke1,joke2,joke3,joke4,joke5] = await Promise.all([
         fetch("https://official-joke-api.appspot.com/random_joke").then(r => r.json()),
         fetch("https://official-joke-api.appspot.com/random_joke").then(r => r.json()),
         fetch("https://official-joke-api.appspot.com/random_joke").then(r => r.json()),
         fetch("https://official-joke-api.appspot.com/random_joke").then(r => r.json()),
         fetch("https://official-joke-api.appspot.com/random_joke").then(r => r.json())
     ]);
-    
+    let list = [joke1,joke2,joke3,joke4,joke5];
+    for (j of list) {
+        console.log(j);
+    }
 }
+get5Joke()
